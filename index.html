@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlamBook | Beauty Booking</title>
+
+<style>
+
+* {
+      box-sizing: border-box;
+ }
+
+ body {
+ margin: 0;
+ font-family: Arial, sans-serif;
+ background: #fff5fa;
+ color: #302033;
+  }
+
+  header {
+      background: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px #00000010;
+    }
+
+    .logo {
+      color: #e94d91;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px;
+      background: linear-gradient(135deg, #ffe0ee, #f4dfff);
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #725d72;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #e94d91;
+      color: white;
+      padding: 13px 25px;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .services {
+      padding: 35px 20px;
+      text-align: center;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      max-width: 800px;
+      margin: 25px auto;
+    }
+
+    .service {
+      background: white;
+      padding: 25px 12px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px #00000008;
+    }
+
+    .service span {
+      font-size: 35px;
+    }
+
+    .service h3 {
+      color: #d83f83;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: white;
+      color: #806f83;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">✦ GlamBook</div>
+    <span>Beauty. Booked. Beautifully.</span>
+  </header>
+
+  <section class="hero">
+    <h1>Your Beauty, Your Way.</h1>
+
+    <p>
+      Discover talented beauty professionals.
+      Book your next appointment with ease.
+    </p>
+
+    <a href="#services" class="btn">
+      Explore Services
+    </a>
+  </section>
+
+  <section class="services" id="services">
+    <h2>Explore Our Services</h2>
+
+    <div class="service-grid">
+
+      <div class="service">
+        <span>💇🏽‍♀️</span>
+        <h3>Hair</h3>
+        <p>Styles, braids and treatments.</p>
+      </div>
+
+      <div class="service">
+        <span>💅</span>
+        <h3>Nails</h3>
+        <p>Manicures and nail art.</p>
+      </div>
+
+      <div class="service">
+        <span>💄</span>
+        <h3>Makeup</h3>
+        <p>Glam looks for every occasion.</p>
+      </div>
+
+      <div class="service">
+        <span>✨</span>
+        <h3>Skincare</h3>
+        <p>Facials and beauty treatments.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 GlamBook. All rights reserved.</p>
+    <p>Made with 💗 in South Africa.</p>
+  </footer>
+
+</body>
+</html>

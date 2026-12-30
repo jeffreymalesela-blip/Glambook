@@ -99,6 +99,23 @@
   </style>
 </head>
 
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  const SUPABASE_URL = 'https://qewjrunhaluipvujkfna.supabase.co';
+
+  const SUPABASE_ANON_KEY = 'sb_publishable_OGiboCyHvoDHTjrmJem9Gw_fGo8L2uU';
+
+  const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  window.glamBookSupabase = supabase;
+
+  console.log('GlamBook connected to Supabase!');
+</script>
+   
 <body>
 
   <header>

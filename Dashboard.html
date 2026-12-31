@@ -100,12 +100,45 @@
     }
 
     async function init() {
-      const { data: { session } } = await supabase.auth.getSession();
+      // 1. Check for a Supabase session
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+
+      if (sessionError) {
+        showMsg($('welcomeText'), 'Could not check your login. Please refresh the page.', true);
+        return;
+      }
+
+      // 2. Logged-out users go to the homepage
       if (!session) {
         window.location.replace('index.html');
         return;
       }
       currentUser = session.user;
+
+      // 3. Get this user's role from the profiles table
+      const { data: roleRow, error: roleError } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', currentUser.id)
+        .maybeSingle();
+
+      // 6. Show profile query errors visibly
+      if (roleError) {
+        showMsg($('welcomeText'), 'Could not verify your account. Please refresh the page.', true);
+        return;
+      }
+      if (!roleRow) {
+        showMsg($('welcomeText'), 'Your profile could not be found. Please contact GlamBook support.', true);
+        return;
+      }
+
+      // 4 and 5. Only customers stay on this page; other roles go to the homepage
+      if (roleRow.role !== 'customer') {
+        window.location.replace('index.html');
+        return;
+      }
+
+      // Customer confirmed: load the dashboard as before
       await loadProfile();
       renderCategories();
       loadProfessionals();
